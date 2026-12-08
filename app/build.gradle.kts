@@ -11,7 +11,11 @@ plugins {
 
 android {
     namespace = "github.leavesczy.ambiq.ota"
-    compileSdk = libs.versions.android.compile.sdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compile.sdk.asProvider().get().toInt()) {
+            minorApiLevel = libs.versions.android.compile.sdk.minor.get().toInt()
+        }
+    }
     defaultConfig {
         applicationId = "github.leavesczy.ambiq.ota"
         minSdk = libs.versions.android.min.sdk.get().toInt()
@@ -28,7 +32,7 @@ android {
     }
     signingConfigs {
         create("release") {
-            storeFile = File(rootDir, "doc/key.jks")
+            storeFile = File(rootDir, "keystore/keystore.jks")
             keyAlias = "leavesczy"
             keyPassword = "123456"
             storePassword = "123456"
